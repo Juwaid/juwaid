@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RankForge | SEO Expert – Calicut, Kerala & UAE</title>
+<meta name="description" content="Top SEO Expert in Calicut, Kerala & UAE offering AEO, GEO, Technical SEO, GMB, Link Building, Content Optimization and more.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #f0e9d8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --rust: #c94c2a;
+    --slate: #1e2330;
+    --slate-mid: #2d3347;
+    --muted: #8a8a7a;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4vw;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--white); text-decoration: none;
+    opacity: 0.75; transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--black);
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 26px; height: 2px; background: var(--white); transition: 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 998;
+    background: var(--black); flex-direction: column;
+    align-items: center; justify-content: center; gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-display); font-size: 2.5rem; letter-spacing: 0.05em;
+    color: var(--white); text-decoration: none; transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ─── PAGE SYSTEM ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    padding: 9rem 4vw 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 20%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(201,76,42,0.08) 0%, transparent 55%),
+      linear-gradient(160deg, #0a0a0a 0%, #1a1a12 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px), linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold); font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 0.4rem 1rem; margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    line-height: 0.95; letter-spacing: 0.02em;
+    color: var(--white);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--gold); }
+  .hero-title .line2 { display: block; color: var(--muted); font-size: 0.55em; }
+  .hero-sub {
+    margin-top: 2rem; font-size: 1.1rem; font-weight: 300;
+    color: rgba(245,240,232,0.65); max-width: 560px; line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    margin-top: 3rem; display: flex; gap: 1.2rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: 0.9rem 2.2rem; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(245,240,232,0.3); color: var(--white);
+    padding: 0.9rem 2.2rem; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats {
+    margin-top: 5rem; display: flex; gap: 4rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--font-display); font-size: 3rem;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.3rem; }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 6rem 4vw; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1; color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .section-sub {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(245,240,232,0.55); max-width: 580px; line-height: 1.75;
+  }
+  .divider {
+    width: 60px; height: 2px;
+    background: var(--gold); margin: 2rem 0;
+  }
+
+  /* ─── SERVICES GRID ─── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+    margin-top: 4rem;
+  }
+  .service-card {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    cursor: pointer;
+    transition: background 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { background: #111; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-size: 2rem; margin-bottom: 1.2rem;
+    display: block;
+  }
+  .service-tag {
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .service-name {
+    font-family: var(--font-display); font-size: 1.8rem;
+    letter-spacing: 0.03em; color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .service-desc {
+    font-size: 0.88rem; color: rgba(245,240,232,0.5);
+    line-height: 1.7;
+  }
+  .service-arrow {
+    margin-top: 1.5rem;
+    font-size: 0.78rem; letter-spacing: 0.1em;
+    color: var(--gold); text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  /* ─── LOCATION SECTION ─── */
+  .locations-row {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+  }
+  .loc-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .loc-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .loc-card::after {
+    content: attr(data-loc);
+    font-family: var(--font-display);
+    font-size: 6rem; opacity: 0.04;
+    position: absolute; bottom: -1rem; right: 1rem;
+    line-height: 1; color: var(--gold); pointer-events: none;
+  }
+  .loc-flag { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .loc-name {
+    font-family: var(--font-display); font-size: 2rem;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .loc-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .loc-services { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .loc-tag {
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(201,168,76,0.12); color: var(--gold);
+    padding: 0.25rem 0.6rem; border-radius: 2px;
+  }
+
+  /* ─── WHY US ─── */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 3rem; margin-top: 3rem;
+  }
+  .why-item { }
+  .why-num {
+    font-family: var(--font-display); font-size: 4rem;
+    color: rgba(201,168,76,0.2); line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .why-title { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .why-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── INNER SERVICE PAGE ─── */
+  .inner-hero {
+    min-height: 55vh;
+    display: grid; place-items: center;
+    padding: 9rem 4vw 5rem;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 30%, rgba(201,168,76,0.1) 0%, transparent 60%),
+      linear-gradient(160deg, #0a0a0a 0%, #1a1a12 100%);
+    text-align: center;
+  }
+  .inner-hero-content { max-width: 750px; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    margin-bottom: 2rem; cursor: pointer; background: none; border: none;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--gold); }
+  .inner-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    color: var(--white); line-height: 1;
+  }
+  .inner-title span { color: var(--gold); }
+  .inner-sub {
+    margin-top: 1.5rem; font-size: 1rem; font-weight: 300;
+    color: rgba(245,240,232,0.55); line-height: 1.75;
+  }
+  .inner-body { max-width: 900px; margin: 0 auto; padding: 4rem 4vw 6rem; }
+  .inner-features {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem; margin: 3rem 0;
+  }
+  .feat-card {
+    border-left: 2px solid var(--gold);
+    padding: 1.5rem 1.5rem 1.5rem 1.8rem;
+    background: rgba(201,168,76,0.04);
+  }
+  .feat-title { font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 0.4rem; }
+  .feat-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+  .process-steps { margin: 3rem 0; }
+  .step {
+    display: flex; gap: 2rem; align-items: flex-start;
+    padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: var(--font-display); font-size: 3rem;
+    color: var(--gold); opacity: 0.4; min-width: 3rem; line-height: 1;
+  }
+  .step-content { }
+  .step-title { font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 0.4rem; }
+  .step-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* ─── LOCATION PAGE ─── */
+  .loc-inner-hero {
+    min-height: 50vh; display: grid; place-items: center;
+    padding: 9rem 4vw 5rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .loc-inner-hero::before {
+    content: attr(data-bg);
+    font-family: var(--font-display);
+    font-size: clamp(8rem, 22vw, 18rem);
+    position: absolute; inset: 0; display: flex;
+    align-items: center; justify-content: center;
+    color: rgba(201,168,76,0.04); pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: start; margin-top: 4rem;
+  }
+  @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; gap: 3rem; } }
+  .contact-form { }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); font-family: var(--font-body);
+    font-size: 0.95rem; padding: 0.9rem 1rem;
+    border-radius: 2px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select option { background: var(--black); }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .submit-btn {
+    width: 100%; background: var(--gold); color: var(--black);
+    border: none; padding: 1rem; font-family: var(--font-body);
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer; border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .submit-btn:hover { background: var(--gold-light); }
+  .contact-info { }
+  .contact-block { margin-bottom: 2.5rem; }
+  .contact-block-label {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .contact-block-val {
+    font-size: 1rem; color: var(--white); font-weight: 300; line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #050505;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 4rem 4vw 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 4rem;
+  }
+  @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  @media (max-width: 500px) { .footer-top { grid-template-columns: 1fr; gap: 2rem; } }
+  .footer-brand { }
+  .footer-logo {
+    font-family: var(--font-display); font-size: 2rem;
+    color: var(--gold); text-decoration: none;
+  }
+  .footer-logo span { color: var(--white); }
+  .footer-tagline { font-size: 0.85rem; color: var(--muted); margin-top: 0.8rem; line-height: 1.6; }
+  .footer-col-title {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a {
+    font-size: 0.88rem; color: var(--muted); text-decoration: none;
+    transition: color 0.2s; cursor: pointer;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: 0.78rem; color: var(--muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 2.5rem; }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── ACTIVE NAV ─── */
+  .nav-links a.active { color: var(--gold); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" onclick="showPage('home')">Rank<span>Forge</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('services')">Services</a></li>
+    <li><a href="#" onclick="showPage('locations')">Locations</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="showPage('contact')">Get a Free Audit</a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMenu()">Home</a>
+  <a href="#" onclick="showPage('services');toggleMenu()">Services</a>
+  <a href="#" onclick="showPage('locations');toggleMenu()">Locations</a>
+  <a href="#" onclick="showPage('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- ════════════════════════════════ HOME PAGE ════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🏆 Trusted SEO Expert · Calicut · Kerala · UAE</div>
+      <h1 class="hero-title">
+        DOMINATE<br>
+        <span class="accent">SEARCH</span>
+        <span class="line2">ENGINE RESULTS</span>
+      </h1>
+      <p class="hero-sub">From traditional SEO to Answer Engine Optimization and AI-driven GEO — we engineer your visibility across every search landscape that matters.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" onclick="showPage('services')">Explore Services</a>
+        <a href="#" class="btn-outline" onclick="showPage('contact')">Free SEO Audit</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Clients Ranked</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Markets Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Retention Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section style="background:#0d0d0d; padding:6rem 4vw;">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">COMPLETE SEO<br>SOLUTIONS</h2>
+    <div class="divider"></div>
+    <p class="section-sub">A full-stack approach covering every dimension of modern search — from technical foundations to AI-optimized content and local presence.</p>
+    <div class="services-grid reveal">
+      <div class="service-card" onclick="showServicePage('aeo')">
+        <span class="service-icon">🎯</span>
+        <div class="service-tag">Next-Gen</div>
+        <div class="service-name">AEO</div>
+        <div class="service-desc">Answer Engine Optimization — rank in AI-generated answers and featured snippets across ChatGPT, Gemini & Perplexity.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('geo')">
+        <span class="service-icon">🌍</span>
+        <div class="service-tag">AI Search</div>
+        <div class="service-name">GEO</div>
+        <div class="service-desc">Generative Engine Optimization — appear in AI-generated search results with authority-building strategies.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('seo')">
+        <span class="service-icon">📈</span>
+        <div class="service-tag">Core</div>
+        <div class="service-name">SEO</div>
+        <div class="service-desc">Full-spectrum Search Engine Optimization that drives organic traffic, rankings and business growth.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('onpage')">
+        <span class="service-icon">📝</span>
+        <div class="service-tag">On-Site</div>
+        <div class="service-name">ON-PAGE</div>
+        <div class="service-desc">Meta optimization, content structure, internal linking and UX signals that tell search engines exactly what your page is about.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('offpage')">
+        <span class="service-icon">🔗</span>
+        <div class="service-tag">Authority</div>
+        <div class="service-name">OFF-PAGE</div>
+        <div class="service-desc">Brand mentions, PR, digital authority and off-site signals that make search engines trust your domain.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('linkbuilding')">
+        <span class="service-icon">⛓️</span>
+        <div class="service-tag">Backlinks</div>
+        <div class="service-name">LINK BUILDING</div>
+        <div class="service-desc">White-hat, editorial backlinks from high-DA domains that elevate your domain authority sustainably.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('techseo')">
+        <span class="service-icon">⚙️</span>
+        <div class="service-tag">Foundation</div>
+        <div class="service-name">TECHNICAL SEO</div>
+        <div class="service-desc">Core Web Vitals, crawlability, schema markup, site speed and the infrastructure that lets your content rank.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('gmb')">
+        <span class="service-icon">📍</span>
+        <div class="service-tag">Local</div>
+        <div class="service-name">GMB</div>
+        <div class="service-desc">Google My Business management and local SEO to dominate the map pack and capture near-me searches.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('content')">
+        <span class="service-icon">✍️</span>
+        <div class="service-tag">Content</div>
+        <div class="service-name">CONTENT OPT.</div>
+        <div class="service-desc">Strategic content optimization that satisfies search intent, E-E-A-T signals and user engagement metrics.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS PREVIEW -->
+  <section style="padding:6rem 4vw;">
+    <div class="section-label">Where We Operate</div>
+    <h2 class="section-title">LOCAL EXPERTISE,<br>GLOBAL RESULTS</h2>
+    <div class="divider"></div>
+    <div class="locations-row reveal">
+      <div class="loc-card" data-loc="CLT" onclick="showLocationPage('calicut')">
+        <span class="loc-flag">🏙️</span>
+        <div class="loc-name">CALICUT</div>
+        <div class="loc-sub">Kozhikode's digital landscape — dominate local search and grow your Malabar-region business online.</div>
+        <div class="loc-services">
+          <span class="loc-tag">Local SEO</span>
+          <span class="loc-tag">GMB</span>
+          <span class="loc-tag">AEO</span>
+        </div>
+      </div>
+      <div class="loc-card" data-loc="KL" onclick="showLocationPage('kerala')">
+        <span class="loc-flag">🌴</span>
+        <div class="loc-name">KERALA</div>
+        <div class="loc-sub">State-wide SEO coverage — from Thiruvananthapuram to Kasaragod, rank across God's Own Country.</div>
+        <div class="loc-services">
+          <span class="loc-tag">State-Wide SEO</span>
+          <span class="loc-tag">Content</span>
+          <span class="loc-tag">GEO</span>
+        </div>
+      </div>
+      <div class="loc-card" data-loc="UAE" onclick="showLocationPage('uae')">
+        <span class="loc-flag">🇦🇪</span>
+        <div class="loc-name">UAE</div>
+        <div class="loc-sub">Dubai, Abu Dhabi & Sharjah — multilingual SEO for the Gulf's most competitive digital market.</div>
+        <div class="loc-services">
+          <span class="loc-tag">Dubai SEO</span>
+          <span class="loc-tag">Multilingual</span>
+          <span class="loc-tag">Technical</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section style="background:#0d0d0d; padding:6rem 4vw;">
+    <div class="section-label">Why RankForge</div>
+    <h2 class="section-title">THE DIFFERENCE</h2>
+    <div class="divider"></div>
+    <div class="why-grid reveal">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-title">Data-Driven Strategy</div>
+        <div class="why-desc">Every decision is backed by analytics — keyword gap analysis, competitor intelligence and search trend data.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-title">AI-Ready Optimization</div>
+        <div class="why-desc">We optimize for both traditional search engines and AI answer engines like Perplexity, ChatGPT Search and Gemini.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-title">Transparent Reporting</div>
+        <div class="why-desc">Monthly reports with clear KPIs — ranking movements, traffic growth, conversion attribution and ROI metrics.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-title">Local Market Depth</div>
+        <div class="why-desc">Deep knowledge of Calicut, Kerala and UAE markets — cultural context, language nuance and local search behaviour.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section style="background: linear-gradient(135deg, #1a1500 0%, #0a0a0a 100%); border-top:1px solid rgba(201,168,76,0.2); border-bottom:1px solid rgba(201,168,76,0.2); padding:5rem 4vw; text-align:center;">
+    <div class="section-label" style="text-align:center;">Start Today</div>
+    <h2 class="section-title" style="font-size:clamp(2.5rem,6vw,5rem);">READY TO RANK?</h2>
+    <p style="font-size:1rem;color:rgba(245,240,232,0.55);margin:1rem auto 2.5rem;max-width:480px;">Get a free comprehensive SEO audit of your website. No strings attached.</p>
+    <a href="#" class="btn-primary" onclick="showPage('contact')">Request Free Audit →</a>
+  </section>
+</div>
+
+<!-- ════════════════════════════════ SERVICES LIST PAGE ════════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="inner-hero">
+    <div class="inner-hero-content">
+      <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+      <h1 class="inner-title">OUR <span>SERVICES</span></h1>
+      <p class="inner-sub">Every service is built for measurable results — clicks, rankings, leads and revenue that compound over time.</p>
+    </div>
+  </div>
+  <section>
+    <div class="services-grid reveal">
+      <div class="service-card" onclick="showServicePage('aeo')">
+        <span class="service-icon">🎯</span>
+        <div class="service-tag">Next-Gen</div>
+        <div class="service-name">AEO</div>
+        <div class="service-desc">Answer Engine Optimization for AI-driven search landscapes.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('geo')">
+        <span class="service-icon">🌍</span>
+        <div class="service-tag">AI Search</div>
+        <div class="service-name">GEO</div>
+        <div class="service-desc">Generative Engine Optimization for the future of search.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('seo')">
+        <span class="service-icon">📈</span>
+        <div class="service-tag">Core</div>
+        <div class="service-name">SEO</div>
+        <div class="service-desc">Full-spectrum organic search optimization strategy.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('onpage')">
+        <span class="service-icon">📝</span>
+        <div class="service-tag">On-Site</div>
+        <div class="service-name">ON-PAGE SEO</div>
+        <div class="service-desc">Meta, structure, and on-site content optimization.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('offpage')">
+        <span class="service-icon">🔗</span>
+        <div class="service-tag">Authority</div>
+        <div class="service-name">OFF-PAGE SEO</div>
+        <div class="service-desc">Build brand authority across the web.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('linkbuilding')">
+        <span class="service-icon">⛓️</span>
+        <div class="service-tag">Backlinks</div>
+        <div class="service-name">LINK BUILDING</div>
+        <div class="service-desc">Premium editorial backlinks from high-authority domains.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('techseo')">
+        <span class="service-icon">⚙️</span>
+        <div class="service-tag">Foundation</div>
+        <div class="service-name">TECHNICAL SEO</div>
+        <div class="service-desc">Core Web Vitals, schema, crawlability and speed.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('gmb')">
+        <span class="service-icon">📍</span>
+        <div class="service-tag">Local</div>
+        <div class="service-name">GMB MANAGEMENT</div>
+        <div class="service-desc">Google My Business and local map pack domination.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+      <div class="service-card" onclick="showServicePage('content')">
+        <span class="service-icon">✍️</span>
+        <div class="service-tag">Content</div>
+        <div class="service-name">CONTENT OPTIMIZATION</div>
+        <div class="service-desc">E-E-A-T content strategy and optimization.</div>
+        <div class="service-arrow">Learn More →</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════ SERVICE INNER PAGES ════════════════════════════════ -->
+<div class="page" id="page-service-inner">
+  <div class="inner-hero" id="service-inner-hero">
+    <div class="inner-hero-content">
+      <button class="back-btn" onclick="showPage('services')">← Back to Services</button>
+      <h1 class="inner-title" id="service-inner-title">SERVICE</h1>
+      <p class="inner-sub" id="service-inner-sub">Description</p>
+    </div>
+  </div>
+  <div class="inner-body" id="service-inner-body"></div>
+</div>
+
+<!-- ════════════════════════════════ LOCATIONS PAGE ════════════════════════════════ -->
+<div class="page" id="page-locations">
+  <div class="inner-hero">
+    <div class="inner-hero-content">
+      <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+      <h1 class="inner-title">OUR <span>LOCATIONS</span></h1>
+      <p class="inner-sub">We bring world-class SEO expertise to Calicut, across Kerala and to the UAE's competitive digital markets.</p>
+    </div>
+  </div>
+  <section>
+    <div class="locations-row reveal">
+      <div class="loc-card" data-loc="CLT" onclick="showLocationPage('calicut')">
+        <span class="loc-flag">🏙️</span>
+        <div class="loc-name">CALICUT</div>
+        <div class="loc-sub">SEO expert in Kozhikode — local, regional and industry-specific search optimization for Malabar businesses.</div>
+        <div class="loc-services">
+          <span class="loc-tag">Local SEO</span><span class="loc-tag">GMB</span><span class="loc-tag">AEO</span><span class="loc-tag">GEO</span>
+        </div>
+      </div>
+      <div class="loc-card" data-loc="KL" onclick="showLocationPage('kerala')">
+        <span class="loc-flag">🌴</span>
+        <div class="loc-name">KERALA</div>
+        <div class="loc-sub">Full Kerala SEO coverage — multilingual campaigns in Malayalam and English for statewide visibility.</div>
+        <div class="loc-services">
+          <span class="loc-tag">State SEO</span><span class="loc-tag">Malayalam</span><span class="loc-tag">Content</span>
+        </div>
+      </div>
+      <div class="loc-card" data-loc="UAE" onclick="showLocationPage('uae')">
+        <span class="loc-flag">🇦🇪</span>
+        <div class="loc-name">UAE</div>
+        <div class="loc-sub">Dubai, Abu Dhabi and Sharjah SEO — multilingual, multi-market campaigns for the Gulf's top digital economy.</div>
+        <div class="loc-services">
+          <span class="loc-tag">Dubai</span><span class="loc-tag">Abu Dhabi</span><span class="loc-tag">Arabic SEO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════ LOCATION INNER PAGES ════════════════════════════════ -->
+<div class="page" id="page-location-inner">
+  <div class="loc-inner-hero" id="loc-inner-hero">
+    <div class="inner-hero-content">
+      <button class="back-btn" onclick="showPage('locations')">← Back to Locations</button>
+      <h1 class="inner-title" id="loc-inner-title">LOCATION</h1>
+      <p class="inner-sub" id="loc-inner-sub">Description</p>
+    </div>
+  </div>
+  <div class="inner-body" id="loc-inner-body"></div>
+</div>
+
+<!-- ════════════════════════════════ CONTACT PAGE ════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="inner-hero">
+    <div class="inner-hero-content">
+      <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+      <h1 class="inner-title">LET'S <span>TALK</span></h1>
+      <p class="inner-sub">Ready to rank? Fill in the form and get your free SEO audit within 24 hours.</p>
+    </div>
+  </div>
+  <section>
+    <div class="contact-grid reveal">
+      <div class="contact-form">
+        <h3 style="font-family:var(--font-display);font-size:2rem;margin-bottom:2rem;">REQUEST FREE AUDIT</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+91 or +971">
+        </div>
+        <div class="form-group">
+          <label>Website URL</label>
+          <input type="url" placeholder="https://yoursite.com">
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>AEO – Answer Engine Optimization</option>
+            <option>GEO – Generative Engine Optimization</option>
+            <option>SEO – Full Search Optimization</option>
+            <option>On-Page SEO</option>
+            <option>Off-Page SEO</option>
+            <option>Link Building</option>
+            <option>Technical SEO</option>
+            <option>GMB Management</option>
+            <option>Content Optimization</option>
+            <option>Complete SEO Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Location</label>
+          <select>
+            <option value="">Select your location</option>
+            <option>Calicut / Kozhikode</option>
+            <option>Kerala (Other)</option>
+            <option>Dubai, UAE</option>
+            <option>Abu Dhabi, UAE</option>
+            <option>Sharjah, UAE</option>
+            <option>Other UAE</option>
+            <option>Outside India/UAE</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Goals</label>
+          <textarea placeholder="What are your main SEO goals? Current challenges?"></textarea>
+        </div>
+        <button class="submit-btn">Send Request →</button>
+      </div>
+      <div class="contact-info">
+        <h3 style="font-family:var(--font-display);font-size:2rem;margin-bottom:2rem;">GET IN TOUCH</h3>
+        <div class="contact-block">
+          <div class="contact-block-label">📞 Phone / WhatsApp</div>
+          <div class="contact-block-val">+91 XXXXX XXXXX<br>+971 XX XXX XXXX</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">📧 Email</div>
+          <div class="contact-block-val">hello@rankforge.com<br>seo@rankforge.com</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">📍 Calicut Office</div>
+          <div class="contact-block-val">Kozhikode, Kerala<br>India – 673001</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">📍 UAE Office</div>
+          <div class="contact-block-val">Dubai, UAE<br>Available Remotely Across Gulf</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">🕐 Working Hours</div>
+          <div class="contact-block-val">Mon–Sat: 9 AM – 7 PM IST<br>UAE: Sun–Thu aligned</div>
+        </div>
+        <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="#" class="btn-primary" style="font-size:0.78rem;padding:0.7rem 1.5rem;">WhatsApp Us</a>
+          <a href="#" class="btn-outline" style="font-size:0.78rem;padding:0.7rem 1.5rem;">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER (always visible) -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Rank<span>Forge</span></div>
+      <p class="footer-tagline">SEO Expert in Calicut, Kerala & UAE.<br>Turning searches into revenue since 2016.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a onclick="showServicePage('aeo')">AEO</a></li>
+        <li><a onclick="showServicePage('geo')">GEO</a></li>
+        <li><a onclick="showServicePage('seo')">SEO</a></li>
+        <li><a onclick="showServicePage('onpage')">On-Page SEO</a></li>
+        <li><a onclick="showServicePage('offpage')">Off-Page SEO</a></li>
+        <li><a onclick="showServicePage('linkbuilding')">Link Building</a></li>
+        <li><a onclick="showServicePage('techseo')">Technical SEO</a></li>
+        <li><a onclick="showServicePage('gmb')">GMB</a></li>
+        <li><a onclick="showServicePage('content')">Content Optimization</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Locations</div>
+      <ul class="footer-links">
+        <li><a onclick="showLocationPage('calicut')">Calicut SEO</a></li>
+        <li><a onclick="showLocationPage('kerala')">Kerala SEO</a></li>
+        <li><a onclick="showLocationPage('uae')">UAE SEO</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('services')">Services</a></li>
+        <li><a onclick="showPage('locations')">Locations</a></li>
+        <li><a onclick="showPage('contact')">Free Audit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 RankForge. All rights reserved.</div>
+    <div>Calicut · Kerala · UAE | SEO Expert</div>
+  </div>
+</footer>
+
+<script>
+/* ─── DATA ─── */
+const services = {
+  aeo: {
+    title: 'ANSWER ENGINE<br><span>OPTIMIZATION</span>',
+    sub: 'Get featured in AI-generated answers across ChatGPT, Perplexity, Gemini and Google SGE — the new frontier of search.',
+    features: [
+      { title: 'FAQ & Structured Data Markup', desc: 'Implement schema.org FAQ, HowTo and Q&A markup so AI engines can extract and feature your answers.' },
+      { title: 'Conversational Keyword Strategy', desc: 'Target long-tail, question-based queries that match how people speak to AI assistants.' },
+      { title: 'Featured Snippet Optimization', desc: 'Format content to win position zero — the source AI answers cite most frequently.' },
+      { title: 'Entity & Knowledge Graph Building', desc: 'Establish your brand as an authoritative entity recognized by AI knowledge bases.' },
+      { title: 'Voice Search Optimization', desc: 'Optimize for natural language queries as voice and AI search converge rapidly.' },
+      { title: 'AI Citation Strategy', desc: 'Get your content cited as a source by ChatGPT, Perplexity and Google AI Overviews.' },
+    ],
+    steps: [
+      { n: '01', title: 'Intent Mapping', desc: 'Identify questions your audience asks AI tools related to your business, products and services.' },
+      { n: '02', title: 'Content Restructuring', desc: 'Reformat existing content with clear Q&A structure, bullet answers and concise definitions.' },
+      { n: '03', title: 'Schema Implementation', desc: 'Deploy FAQ, HowTo, Article and Speakable schema across key pages.' },
+      { n: '04', title: 'Monitor & Refine', desc: 'Track AI citation appearances and continuously refine based on which answers get featured.' },
+    ]
+  },
+  geo: {
+    title: 'GENERATIVE ENGINE<br><span>OPTIMIZATION</span>',
+    sub: 'Appear in AI-generated search results on Google SGE, Bing Copilot and emerging AI search platforms.',
+    features: [
+      { title: 'AI Overview Optimization', desc: 'Structure content to appear in Google\'s AI Overviews — the panel shown above organic results.' },
+      { title: 'Topical Authority Building', desc: 'Create comprehensive content clusters that establish deep expertise in your niche.' },
+      { title: 'E-E-A-T Signal Amplification', desc: 'Demonstrate Experience, Expertise, Authoritativeness and Trustworthiness to AI ranking systems.' },
+      { title: 'Semantic Content Optimization', desc: 'Align content semantically with AI models\' understanding of topics and entities.' },
+      { title: 'Source Citation Building', desc: 'Position your domain as a trusted reference that AI engines pull from for generated answers.' },
+      { title: 'Multi-Platform AI Visibility', desc: 'Optimize for appearances across Google, Bing, Perplexity, and emerging AI search tools.' },
+    ],
+    steps: [
+      { n: '01', title: 'AI Landscape Audit', desc: 'Analyze how AI engines currently present information in your industry and where you\'re missing.' },
+      { n: '02', title: 'Authority Gap Analysis', desc: 'Identify topical gaps where competitors are getting cited and you are not.' },
+      { n: '03', title: 'Content Authority Plan', desc: 'Build a content ecosystem that covers topics comprehensively with original research.' },
+      { n: '04', title: 'Citation Monitoring', desc: 'Track AI citations, refine content based on what gets selected, scale what works.' },
+    ]
+  },
+  seo: {
+    title: 'SEARCH ENGINE<br><span>OPTIMIZATION</span>',
+    sub: 'Full-spectrum SEO strategy that grows organic traffic, improves rankings and converts visitors into customers.',
+    features: [
+      { title: 'Keyword Research & Mapping', desc: 'Deep keyword analysis covering intent, volume, competition and commercial value.' },
+      { title: 'Competitor Analysis', desc: 'Reverse-engineer what\'s working for top competitors and build a plan to outrank them.' },
+      { title: 'Content Strategy', desc: 'Data-driven content calendar targeting high-value keywords across the buyer journey.' },
+      { title: 'Rank Tracking', desc: 'Daily rank monitoring across devices and locations with trend analysis.' },
+      { title: 'Analytics & Reporting', desc: 'Clear monthly reports showing traffic growth, ranking changes and revenue attribution.' },
+      { title: 'Algorithm Update Response', desc: 'Rapid response strategy when Google updates roll out — protect and recover rankings fast.' },
+    ],
+    steps: [
+      { n: '01', title: 'SEO Audit', desc: 'Complete technical, on-page and off-page audit to identify all opportunities and issues.' },
+      { n: '02', title: 'Strategy Blueprint', desc: 'Custom 12-month SEO roadmap prioritized by impact and effort.' },
+      { n: '03', title: 'Execution', desc: 'Systematic implementation of technical fixes, content creation and link acquisition.' },
+      { n: '04', title: 'Optimize & Scale', desc: 'Monthly performance review, A/B testing and continuous optimization for compounding growth.' },
+    ]
+  },
+  onpage: {
+    title: 'ON-PAGE<br><span>OPTIMIZATION</span>',
+    sub: 'Optimize every element on your pages — titles, metas, headings, content and UX signals that drive rankings.',
+    features: [
+      { title: 'Title Tag Optimization', desc: 'Craft keyword-rich, click-compelling title tags that rank and get clicked.' },
+      { title: 'Meta Description Optimization', desc: 'Write persuasive meta descriptions that maximize CTR from search results.' },
+      { title: 'Header Structure (H1–H6)', desc: 'Logical heading hierarchy that aids both user comprehension and crawler understanding.' },
+      { title: 'Internal Linking Strategy', desc: 'Strategic internal links that distribute PageRank and guide users through your site.' },
+      { title: 'Image Optimization', desc: 'Alt text, file names, compression and next-gen formats for image search and speed.' },
+      { title: 'Content Depth & Coverage', desc: 'Ensure pages comprehensively cover topics compared to top-ranking competitors.' },
+    ],
+    steps: [
+      { n: '01', title: 'Page Audit', desc: 'Crawl and audit all pages for on-page SEO issues, opportunities and content gaps.' },
+      { n: '02', title: 'Competitor Analysis', desc: 'Analyze top-ranking pages for target keywords to identify winning patterns.' },
+      { n: '03', title: 'Optimization', desc: 'Implement changes to metas, content, structure and internal links systematically.' },
+      { n: '04', title: 'Monitor Rankings', desc: 'Track page-level ranking movements and iterate based on performance data.' },
+    ]
+  },
+  offpage: {
+    title: 'OFF-PAGE<br><span>SEO</span>',
+    sub: 'Build domain authority and trust signals through strategic off-site activity that strengthens your entire site.',
+    features: [
+      { title: 'Brand Mention Monitoring', desc: 'Track and convert unlinked brand mentions into powerful backlink opportunities.' },
+      { title: 'Digital PR Campaigns', desc: 'Story-driven PR that earns editorial coverage from news sites and industry publications.' },
+      { title: 'Influencer & Blogger Outreach', desc: 'Strategic partnerships with relevant influencers that generate high-quality links and traffic.' },
+      { title: 'Forum & Community Building', desc: 'Establish authority in niche communities and forums relevant to your industry.' },
+      { title: 'Social Signals Strategy', desc: 'Amplify content across social platforms to build brand signals that support SEO.' },
+      { title: 'Directory & Citation Building', desc: 'Consistent NAP citations across authoritative directories for local and national authority.' },
+    ],
+    steps: [
+      { n: '01', title: 'Authority Audit', desc: 'Assess current domain authority, backlink profile and brand mention landscape.' },
+      { n: '02', title: 'Target Research', desc: 'Identify highest-value off-page opportunities in your niche and market.' },
+      { n: '03', title: 'Outreach & Execution', desc: 'Run systematic outreach campaigns to secure placements, mentions and links.' },
+      { n: '04', title: 'Track & Expand', desc: 'Monitor domain authority growth and expand to new off-page channels.' },
+    ]
+  },
+  linkbuilding: {
+    title: 'LINK<br><span>BUILDING</span>',
+    sub: 'Earn high-authority, white-hat backlinks that pass real ranking power and stand the test of every algorithm update.',
+    features: [
+      { title: 'Guest Post Outreach', desc: 'Secure guest posts on relevant, high-DA sites in your niche with editorial links.' },
+      { title: 'Broken Link Building', desc: 'Find broken links on authority sites and offer your content as a superior replacement.' },
+      { title: 'Resource Page Link Building', desc: 'Get listed on industry resource pages that curators and researchers bookmark.' },
+      { title: 'HARO / Journalist Outreach', desc: 'Earn editorial links by being quoted as an expert source in news and media.' },
+      { title: 'Competitor Backlink Replication', desc: 'Analyze competitor link profiles and systematically replicate their best links.' },
+      { title: 'Skyscraper Content Campaigns', desc: 'Create definitive content assets that naturally attract links from across the web.' },
+    ],
+    steps: [
+      { n: '01', title: 'Backlink Profile Audit', desc: 'Analyze existing links, identify toxic links and establish a clean baseline.' },
+      { n: '02', title: 'Prospect Research', desc: 'Build targeted lists of link prospects by niche, authority and relevance.' },
+      { n: '03', title: 'Outreach Campaign', desc: 'Personalized outreach at scale using proven templates and follow-up sequences.' },
+      { n: '04', title: 'Monitor & Disavow', desc: 'Track new links, monitor for lost links, and disavow toxic backlinks proactively.' },
+    ]
+  },
+  techseo: {
+    title: 'TECHNICAL<br><span>SEO</span>',
+    sub: 'Fix the technical foundations that allow your content to be crawled, indexed and ranked at its full potential.',
+    features: [
+      { title: 'Core Web Vitals', desc: 'Optimize LCP, INP and CLS scores to meet Google\'s page experience benchmarks.' },
+      { title: 'Crawlability & Indexation', desc: 'Fix crawl errors, optimize robots.txt and ensure the right pages get indexed.' },
+      { title: 'Site Architecture', desc: 'Flat, logical site structure that distributes link equity and aids crawler navigation.' },
+      { title: 'Schema Markup', desc: 'Implement structured data for products, articles, FAQs, local business and more.' },
+      { title: 'XML Sitemap Optimization', desc: 'Maintain clean, priority-configured sitemaps submitted to Google Search Console.' },
+      { title: 'HTTPS & Security', desc: 'Ensure full SSL implementation, mixed content resolution and security header setup.' },
+    ],
+    steps: [
+      { n: '01', title: 'Technical Audit', desc: 'Full site crawl using Screaming Frog, Semrush and manual checks to surface all issues.' },
+      { n: '02', title: 'Priority Fixing', desc: 'Address critical issues first — crawl blocks, index errors, and speed bottlenecks.' },
+      { n: '03', title: 'Schema & Markup', desc: 'Implement structured data across all relevant page types.' },
+      { n: '04', title: 'Ongoing Monitoring', desc: 'Monthly technical health checks using GSC, CrUX and lighthouse reports.' },
+    ]
+  },
+  gmb: {
+    title: 'GOOGLE MY BUSINESS<br><span>MANAGEMENT</span>',
+    sub: 'Dominate the local map pack and capture high-intent near-me searches that convert to in-store visits and calls.',
+    features: [
+      { title: 'GMB Profile Optimization', desc: 'Complete every field — categories, attributes, hours, services and products for maximum visibility.' },
+      { title: 'Review Generation Strategy', desc: 'Systematic approach to earning 5-star reviews that boost local rankings and trust.' },
+      { title: 'Review Response Management', desc: 'Professional, timely responses to all reviews — positive and negative.' },
+      { title: 'GMB Posts & Updates', desc: 'Regular Google Posts with offers, events and updates to keep your profile fresh and engaging.' },
+      { title: 'Photo & Video Management', desc: 'High-quality photo uploads that increase engagement and click-through from maps.' },
+      { title: 'Local Citation Building', desc: 'Consistent NAP across Justdial, Sulekha, IndiaMART and other local directories.' },
+    ],
+    steps: [
+      { n: '01', title: 'Profile Audit', desc: 'Assess current GMB completeness, review health and local ranking positions.' },
+      { n: '02', title: 'Optimization', desc: 'Complete and optimize every GMB element with keyword-rich, accurate information.' },
+      { n: '03', title: 'Review Strategy', desc: 'Launch a review acquisition campaign to build social proof fast.' },
+      { n: '04', title: 'Ongoing Management', desc: 'Monthly posting, review responses, Q&A management and performance reporting.' },
+    ]
+  },
+  content: {
+    title: 'CONTENT<br><span>OPTIMIZATION</span>',
+    sub: 'Transform existing content and create new assets that satisfy search intent, build E-E-A-T and drive engagement.',
+    features: [
+      { title: 'Content Audit & Pruning', desc: 'Identify underperforming pages to update, merge, redirect or remove for a healthier site.' },
+      { title: 'Search Intent Alignment', desc: 'Match every page\'s content exactly to what users expect to find when they search.' },
+      { title: 'E-E-A-T Optimization', desc: 'Add author bios, sources, data and expertise signals that build E-E-A-T credibility.' },
+      { title: 'Content Gap Analysis', desc: 'Find topics competitors rank for that you\'re missing and build a plan to cover them.' },
+      { title: 'Semantic SEO', desc: 'Use NLP-informed content optimization to cover topics in the depth AI and humans expect.' },
+      { title: 'Conversion Optimization', desc: 'Optimize CTAs, layout and content flow to turn organic traffic into leads and sales.' },
+    ],
+    steps: [
+      { n: '01', title: 'Content Audit', desc: 'Full audit of existing content — performance, quality, intent match and duplication.' },
+      { n: '02', title: 'Content Strategy', desc: 'Priority roadmap for updates, new content and topic cluster development.' },
+      { n: '03', title: 'Optimization & Creation', desc: 'Rewrite, expand and create content meeting current standards for rankings.' },
+      { n: '04', title: 'Performance Review', desc: 'Track ranking, traffic and engagement improvements per content piece monthly.' },
+    ]
+  }
+};
+
+const locations = {
+  calicut: {
+    bg: 'CALICUT',
+    title: 'SEO EXPERT IN<br><span>CALICUT</span>',
+    sub: 'Kozhikode\'s trusted digital marketing and SEO expert — helping Malabar businesses rank higher and grow faster online.',
+    body: `
+      <div class="section-label">Why Calicut Businesses Choose Us</div>
+      <h2 class="section-title" style="font-size:2.5rem;">LOCAL EXPERTISE MATTERS</h2>
+      <div class="divider"></div>
+      <p class="section-sub" style="max-width:100%;">Calicut is one of Kerala's most vibrant commercial hubs — from beach road retail to Mavoor Road wholesale markets, the competition for online visibility is fierce. We understand the Kozhikode market inside out.</p>
+      <div class="inner-features" style="margin-top:3rem;">
+        <div class="feat-card"><div class="feat-title">Local Keyword Mastery</div><div class="feat-desc">Rank for "SEO expert Calicut", "digital marketing Kozhikode" and every local variation that your customers use.</div></div>
+        <div class="feat-card"><div class="feat-title">GMB Map Pack</div><div class="feat-desc">Dominate the 3-pack for local searches in Calicut, Kozhikode, Malappuram and surrounding Malabar districts.</div></div>
+        <div class="feat-card"><div class="feat-title">Industry Focus</div><div class="feat-desc">Expertise in retail, hospitality, education, healthcare and real estate — Calicut\'s key sectors.</div></div>
+        <div class="feat-card"><div class="feat-title">Malayalam SEO</div><div class="feat-desc">Bilingual campaigns in Malayalam and English reaching every segment of the Calicut audience.</div></div>
+        <div class="feat-card"><div class="feat-title">Competitor Analysis</div><div class="feat-desc">Know exactly how your local Calicut competitors rank and build a strategy to outperform them.</div></div>
+        <div class="feat-card"><div class="feat-title">Hyperlocal Targeting</div><div class="feat-desc">Target Beach Road, SM Street, KSRTC Stand and other hyperlocal Kozhikode areas where your customers search.</div></div>
+      </div>
+      <div style="margin-top:3rem; padding:2.5rem; border:1px solid rgba(201,168,76,0.2); background:rgba(201,168,76,0.04);">
+        <div class="section-label">Serving All of Malabar</div>
+        <p style="font-size:0.95rem;color:rgba(245,240,232,0.65);line-height:1.75;margin-top:0.5rem;">Kozhikode · Malappuram · Wayanad · Kannur · Kasaragod — we serve the entire northern Kerala region with locally-tuned SEO strategies.</p>
+      </div>
+    `
+  },
+  kerala: {
+    bg: 'KERALA',
+    title: 'SEO EXPERT<br><span>KERALA</span>',
+    sub: 'Statewide SEO coverage for Kerala businesses — multilingual campaigns across all 14 districts from Thiruvananthapuram to Kasaragod.',
+    body: `
+      <div class="section-label">Kerala's SEO Partner</div>
+      <h2 class="section-title" style="font-size:2.5rem;">GOD'S OWN RANKINGS</h2>
+      <div class="divider"></div>
+      <p class="section-sub" style="max-width:100%;">Kerala's digital economy is growing fast. With high smartphone penetration, Malayalam internet users and a thriving tourism industry, ranking in Kerala search means real business.</p>
+      <div class="inner-features" style="margin-top:3rem;">
+        <div class="feat-card"><div class="feat-title">All 14 Districts</div><div class="feat-desc">From Trivandrum to Kasaragod — location-specific pages and campaigns for every major Kerala city.</div></div>
+        <div class="feat-card"><div class="feat-title">Malayalam Content SEO</div><div class="feat-desc">Malayalam keyword research, content creation and optimization targeting native language searchers.</div></div>
+        <div class="feat-card"><div class="feat-title">Tourism & Hospitality</div><div class="feat-desc">Rank for Munnar resorts, Alleppey houseboats, Wayanad trekking — Kerala\'s most competitive search verticals.</div></div>
+        <div class="feat-card"><div class="feat-title">E-Commerce Kerala</div><div class="feat-desc">Help Kerala e-commerce businesses rank for product searches and compete with national players.</div></div>
+        <div class="feat-card"><div class="feat-title">Education Sector</div><div class="feat-desc">SEO for Kerala colleges, coaching centers and professional training institutions.</div></div>
+        <div class="feat-card"><div class="feat-title">Real Estate SEO</div><div class="feat-desc">Rank for property searches in Kochi, Trivandrum, Thrissur and across the state.</div></div>
+      </div>
+      <div style="margin-top:3rem; padding:2.5rem; border:1px solid rgba(201,168,76,0.2); background:rgba(201,168,76,0.04);">
+        <div class="section-label">Cities We Serve</div>
+        <p style="font-size:0.95rem;color:rgba(245,240,232,0.65);line-height:1.75;margin-top:0.5rem;">Kozhikode · Kochi · Trivandrum · Thrissur · Palakkad · Malappuram · Kannur · Kollam · Alappuzha · Kottayam · Idukki · Wayanad · Kasaragod · Pathanamthitta</p>
+      </div>
+    `
+  },
+  uae: {
+    bg: 'UAE',
+    title: 'SEO EXPERT<br><span>UAE</span>',
+    sub: 'Multilingual, multi-market SEO for Dubai, Abu Dhabi and Sharjah — navigating the Gulf\'s most competitive digital landscape.',
+    body: `
+      <div class="section-label">UAE Digital Market</div>
+      <h2 class="section-title" style="font-size:2.5rem;">DOMINATE THE GULF</h2>
+      <div class="divider"></div>
+      <p class="section-sub" style="max-width:100%;">The UAE has one of the world's highest internet penetration rates and a uniquely diverse, multilingual audience. Ranking here requires understanding Arabic, English and expat search behaviours simultaneously.</p>
+      <div class="inner-features" style="margin-top:3rem;">
+        <div class="feat-card"><div class="feat-title">Dubai SEO</div><div class="feat-desc">Compete in Dubai's ultra-competitive digital market — luxury, real estate, hospitality, fintech and retail.</div></div>
+        <div class="feat-card"><div class="feat-title">Abu Dhabi SEO</div><div class="feat-desc">Government, energy, tourism and B2B — tailored SEO for Abu Dhabi's unique market structure.</div></div>
+        <div class="feat-card"><div class="feat-title">Arabic SEO</div><div class="feat-desc">Native Arabic keyword research, RTL-optimized content and culturally-appropriate SEO strategy.</div></div>
+        <div class="feat-card"><div class="feat-title">Expat Audience Targeting</div><div class="feat-desc">Reach the UAE's 8M+ expatriate population in English, Hindi, Malayalam and Tagalog.</div></div>
+        <div class="feat-card"><div class="feat-title">UAE Local SEO</div><div class="feat-desc">Google Maps and GMB optimization for UAE businesses — rank in the local pack across all emirates.</div></div>
+        <div class="feat-card"><div class="feat-title">Cross-Border GCC SEO</div><div class="feat-desc">Expand visibility across Saudi Arabia, Oman, Kuwait and Bahrain from your UAE base.</div></div>
+      </div>
+      <div style="margin-top:3rem; padding:2.5rem; border:1px solid rgba(201,168,76,0.2); background:rgba(201,168,76,0.04);">
+        <div class="section-label">Emirates We Cover</div>
+        <p style="font-size:0.95rem;color:rgba(245,240,232,0.65);line-height:1.75;margin-top:0.5rem;">Dubai · Abu Dhabi · Sharjah · Ajman · Ras Al Khaimah · Fujairah · Umm Al Quwain — full UAE coverage with GCC expansion capability.</p>
+      </div>
+    `
+  }
+};
+
+/* ─── NAVIGATION ─── */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  initReveal();
+}
+
+function showServicePage(key) {
+  const s = services[key];
+  if (!s) return;
+  document.getElementById('service-inner-title').innerHTML = s.title;
+  document.getElementById('service-inner-sub').textContent = s.sub;
+
+  let feats = s.features.map(f => `<div class="feat-card"><div class="feat-title">${f.title}</div><div class="feat-desc">${f.desc}</div></div>`).join('');
+  let steps = s.steps.map(st => `<div class="step"><div class="step-num">${st.n}</div><div class="step-content"><div class="step-title">${st.title}</div><div class="step-desc">${st.desc}</div></div></div>`).join('');
+
+  document.getElementById('service-inner-body').innerHTML = `
+    <div class="section-label">What's Included</div>
+    <h2 class="section-title" style="font-size:2.5rem;">KEY DELIVERABLES</h2>
+    <div class="divider"></div>
+    <div class="inner-features">${feats}</div>
+    <div class="section-label" style="margin-top:3rem;">Our Process</div>
+    <h2 class="section-title" style="font-size:2.5rem;">HOW WE WORK</h2>
+    <div class="divider"></div>
+    <div class="process-steps">${steps}</div>
+    <div style="margin-top:3rem;text-align:center;">
+      <a href="#" class="btn-primary" onclick="showPage('contact')">Get Started With This Service →</a>
+    </div>
+  `;
+
+  showPage('service-inner');
+}
+
+function showLocationPage(key) {
+  const l = locations[key];
+  if (!l) return;
+  document.getElementById('loc-inner-title').innerHTML = l.title;
+  document.getElementById('loc-inner-sub').textContent = l.sub;
+  document.getElementById('loc-inner-hero').setAttribute('data-bg', l.bg);
+  document.getElementById('loc-inner-body').innerHTML = l.body + `
+    <div style="margin-top:3rem;text-align:center;">
+      <a href="#" class="btn-primary" onclick="showPage('contact')">Get a Free Local SEO Audit →</a>
+    </div>
+  `;
+  showPage('location-inner');
+}
+
+function toggleMenu() {
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ─── SCROLL REVEAL ─── */
+function initReveal() {
+  setTimeout(() => {
+    const reveals = document.querySelectorAll('#page-' + getCurrentPage() + ' .reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => obs.observe(r));
+  }, 50);
+}
+
+function getCurrentPage() {
+  const active = document.querySelector('.page.active');
+  return active ? active.id.replace('page-', '') : 'home';
+}
+
+initReveal();
+</script>
+</body>
+</html>
